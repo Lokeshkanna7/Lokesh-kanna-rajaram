@@ -23,10 +23,36 @@ mobileNav.addEventListener('change',()=>{if(!mobileNav.matches&&dialog.open) dia
 
 const hero=document.querySelector('.hero');
 const video=hero?.querySelector('video');
+const winterScenes=document.querySelector('.winter-scenes');
+const storyStops=winterScenes ? [
+  [document.querySelector('#experience'),'summit'],
+  [document.querySelector('#about'),'workshop'],
+] : [];
+const snowControl=document.querySelector('.snow-control');
+
+if (snowControl) {
+  snowControl.hidden=false;
+  snowControl.addEventListener('click',()=>{
+    const paused=document.body.classList.toggle('snow-paused');
+    snowControl.textContent=paused?'Resume snow':'Pause snow';
+  });
+}
+
+function paintWinter() {
+  if (!winterScenes) return;
+  const active=storyStops.find(([section])=>section.getBoundingClientRect().top < innerHeight*.55)?.[1] || 'hero';
+  const shot=winterScenes.querySelector(`[data-shot="${active}"]`);
+  if (shot && !shot.hasAttribute('src')) {
+    shot.addEventListener('load',()=>shot.classList.add('loaded'),{once:true});
+    shot.src=shot.dataset.src;
+  }
+  if (winterScenes.dataset.scene!==active) winterScenes.dataset.scene=active;
+}
 let frame=0;
 
 function paint() {
   frame=0;
+  paintWinter();
   header.classList.toggle('has-scrolled',scrollY>12);
   if (!video || motion.matches || small.matches || document.hidden || !video.duration || video.seeking) return;
   if (scrollY>hero.offsetHeight+100) return;

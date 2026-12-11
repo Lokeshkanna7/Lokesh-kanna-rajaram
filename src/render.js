@@ -46,9 +46,24 @@ export function buildPage({route='home',project,base='/'}) {
     return `<footer class="footer" id="contact"><div class="wrap footer-inner">${label('Contact')}<h2>Let’s build<br><i>something meaningful.</i></h2><p>I’m interested in applied AI, machine learning, data science and data engineering opportunities.</p><div class="contact-actions">${link(contact,'Email me','button primary')}${link(profile.linkedin,'LinkedIn','text-link')}${link(profile.github,'GitHub','text-link')}${link(resume,'Resume','text-link')}</div><div class="footer-meta"><span>${profile.name} · ${profile.location}</span><span>${link(profile.kaggle,'Kaggle','muted-link')} ${link(profile.leetcode,'LeetCode','muted-link')}</span></div></div></footer>`;
   }
 
+  function winterBackground() {
+    const scenes = ['workshop', 'summit'].map(name => `<img class="winter-shot" data-shot="${name}" data-src="${asset('assets/cinematic/winter-' + name + '.webp')}" decoding="async" alt="">`).join('');
+    const flakes = Array.from({length: 32}, (_, i) => {
+      const x = (i * 37 + 11) % 100;
+      const size = 2 + (i * 7 % 5);
+      const duration = 12 + i * 11 % 13 + i % 7;
+      const phase = i * 17 % 23;
+      const drift = (i % 2 ? 1 : -1) * (16 + i * 9 % 42);
+      return `<i style="--x:${x}%;--size:${size}px;--time:${duration}s;--phase:-${phase}s;--drift:${drift}px"></i>`;
+    }).join('');
+    return `<div class="winter-scenes" aria-hidden="true" data-scene="hero">${scenes}</div>
+      <div class="snowfall" aria-hidden="true">${flakes}</div>
+      <button class="snow-control" type="button" hidden>Pause snow</button>`;
+  }
+
   function homeContent() {
     return `<section class="hero" id="home">
-      <div class="hero-media" aria-hidden="true"><picture><source media="(max-width:630px)" srcset="${asset('assets/cinematic/hero-mobile.webp')}"><img fetchpriority="high" src="${asset('assets/cinematic/hero.webp')}" width="1440" height="960" alt=""></picture><video muted playsinline preload="none" data-src="${asset('assets/cinematic/hero.webm')}"></video></div>
+      <div class="hero-media" aria-hidden="true"><picture><source media="(max-width:630px)" srcset="${asset('assets/cinematic/hero-mobile.webp')}"><img fetchpriority="high" src="${asset('assets/cinematic/hero.webp')}" width="1440" height="960" alt=""></picture><video muted playsinline preload="none" data-src="${asset('assets/cinematic/hero.webm')}"></video><img class="hero-cartoon" fetchpriority="high" src="${asset('assets/cinematic/winter-hero.webp')}" width="1254" height="418" alt=""></div>
       <div class="wrap hero-inner"><div class="hero-copy">${label('AI Engineering / Machine Learning / Data Science')}
       <h1 aria-label="Hey, I’m Lokesh Kanna Rajaram"><span class="hero-outline" aria-hidden="true">Hey, I’m</span><span class="hero-name" aria-hidden="true">${[...'Lokesh.'].map((char,i)=>`<span style="--letter:${i}">${char}</span>`).join('')}</span></h1>
       <p class="full-name">${profile.name}</p><p class="hero-intro">I build <em>intelligent systems</em> that turn complex data into practical AI and engineering solutions.</p>
@@ -93,7 +108,7 @@ export function buildPage({route='home',project,base='/'}) {
 <meta name="theme-color" content="#0a0908"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${profile.site+siteRoute}">
 <meta property="og:type" content="${project?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${profile.site+siteRoute}"><meta property="og:image" content="${profile.site}assets/cinematic/social.jpg"><meta property="og:image:alt" content="Graphite circuit architecture lit by a copper data path"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml"><script type="application/ld+json">${JSON.stringify(structured).replaceAll('<','\\u003c')}</script><script type="module" src="/src/main.js"></script></head>
-<body>
+<body${isHome?' class="winter-home"':''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar" data-nav>
   <div class="topbar-inner wrap"><a class="wordmark" href="${home}"><span class="mark" aria-hidden="true">LR</span><span class="wordmark-name">Lokesh Rajaram</span></a>
@@ -102,6 +117,7 @@ export function buildPage({route='home',project,base='/'}) {
   <a class="mobile-menu" href="#mobile-nav" aria-label="Open menu">${svg('menu')}</a></div>
 </header>
 <dialog id="menu-dialog" aria-labelledby="menu-title"><form method="dialog"><button aria-label="Close menu">${svg('close')}</button></form><p id="menu-title" class="eyebrow">Navigation</p><nav aria-label="Mobile navigation">${nav}</nav>${link(resume,'Resume','button primary')}</dialog>
+${isHome?winterBackground():''}
 <main id="main">${isHome?homeContent():route==='work'?workContent():detail(project)}</main>
 ${renderFooter()}
 <nav id="mobile-nav" class="mobile-fallback wrap" aria-label="Additional navigation">${nav}</nav>

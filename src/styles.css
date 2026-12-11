@@ -100,3 +100,20 @@
   }
 }
 @media(max-width:630px){.hero-actions{display:grid;grid-template-columns:max-content max-content;justify-content:start}.hero-actions .button{justify-content:center}.hero-actions .hero-social{justify-self:start;min-height:37px}}
+
+.winter-home{isolation:isolate}
+.winter-scenes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.winter-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center;opacity:0;transition:opacity .7s ease}
+.winter-scenes[data-scene="workshop"] [data-shot="workshop"].loaded,.winter-scenes[data-scene="summit"] [data-shot="summit"].loaded{opacity:.56}
+.winter-scenes::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0908ed 0%,#0a0908b8 44%,#0a090833 100%),linear-gradient(0deg,#0a0908 0%,transparent 35% 75%,#0a0908a8 100%)}
+.hero-media .hero-cartoon{object-position:76% center;mask-image:linear-gradient(90deg,transparent 19%,#000 52%)}
+.snowfall{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.snowfall i{position:absolute;top:-14px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#f3f4ff;opacity:.58;animation:snow-drift var(--time) var(--phase) linear infinite}
+.snowfall i:nth-child(4n){border-radius:0;background:#fff;clip-path:polygon(44% 0,56% 0,56% 37%,90% 16%,96% 27%,62% 50%,96% 73%,90% 84%,56% 63%,56% 100%,44% 100%,44% 63%,10% 84%,4% 73%,38% 50%,4% 27%,10% 16%,44% 37%);scale:1.6}
+.snowfall i:nth-child(5n){opacity:.32}
+@keyframes snow-drift{from{transform:translate3d(0,0,0) rotate(0deg)}to{transform:translate3d(var(--drift),calc(100vh + 28px),0) rotate(120deg)}}
+.snow-control{position:fixed;right:16px;bottom:14px;z-index:4;min-height:34px;padding:0 11px;border:1px solid #695449;border-radius:99px;background:#100d0bf0;color:#e7d9cd;font-size:11px}
+.snow-control:hover{border-color:var(--orange)}
+.snow-paused .snowfall i{animation-play-state:paused}
+@media(max-width:630px){.snowfall i:nth-child(n+19){display:none}.hero-media .hero-cartoon{object-position:83% center;mask-image:linear-gradient(90deg,transparent,#000 40%)}.winter-scenes::after{background:linear-gradient(90deg,#0a0908e8,#0a09085e),linear-gradient(0deg,#0a0908 0%,transparent 38% 70%,#0a0908a0 100%)}.snow-control{bottom:8px;right:10px}}
+@media(prefers-reduced-motion:reduce){.snowfall,.snow-control{display:none}}

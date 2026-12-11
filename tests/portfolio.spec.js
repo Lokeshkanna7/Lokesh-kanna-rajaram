@@ -95,7 +95,7 @@ test('failed video leaves the poster and key actions available',async ({page})=>
   await page.setViewportSize({width:1440,height:900});
   await page.route('**/hero.webm',route=>route.abort());
   await page.goto('./');
-  await expect(page.locator('.hero-media img')).toBeVisible();
+  await expect(page.locator('.hero-media picture img')).toBeVisible();
   await expect(page.getByRole('link',{name:'View projects',exact:true})).toBeVisible();
   await expect(page.locator('video')).not.toHaveClass('is-ready');
 });
@@ -111,4 +111,22 @@ test('sitemap lists working static pages under the GitHub Pages base',async ({re
     expect(check.ok()).toBeTruthy();
     expect(await check.text()).toContain('<h1');
   }
+});
+
+test('winter artwork changes with scroll and snowfall can be paused',async ({page})=>{
+  await page.goto('./');
+  const scenes=page.locator('.winter-scenes');
+  await expect(page.locator('.hero-cartoon')).toBeVisible();
+  await expect(scenes).toHaveAttribute('data-scene','hero');
+  for (const [section,shot] of [['#about','workshop'],['#experience','summit'],['#about','workshop']]) {
+    await page.locator(section).evaluate(element=>element.scrollIntoView({behavior:'instant'}));
+    await expect(scenes).toHaveAttribute('data-scene',shot);
+    await expect(scenes.locator(`[data-shot="${shot}"]`)).toHaveClass(/loaded/);
+  }
+  await page.getByRole('button',{name:'Pause snow'}).click();
+  await expect(page.locator('.snowfall i').first()).toHaveCSS('animation-play-state','paused');
+  await page.getByRole('button',{name:'Resume snow'}).click();
+  await expect(page.locator('.snowfall i').first()).toHaveCSS('animation-play-state','running');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('.snowfall')).toBeHidden();
 });

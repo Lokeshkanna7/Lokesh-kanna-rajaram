@@ -28,7 +28,7 @@ The audited Next 15.5.18 reference uses multiple animation frameworks and server
 - npm audit reported zero known vulnerabilities. The deployed website uses local static data and sends no portfolio analytics. Upstream authentication, email, analytics and database integrations are excluded. Project links can lead to separate external services.
 - The current public résumé is byte-identical to the migrated file and remains available under its previous root filename.
 
-## Performance
+## Performance baseline before the winter effects
 
 Lighthouse 13.8.0 ran against local production output with simulated throttling, once using the mobile profile and once using the desktop preset.
 
