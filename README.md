@@ -1,40 +1,54 @@
+# Lokesh Kanna Rajaram · Portfolio
 
+An interactive Three.js workspace and a recruiter-friendly portfolio for applied AI, machine learning, data engineering and analytics. The live portfolio is published under the repository’s GitHub Pages path. [Live portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
 
-# Lokesh Kanna Rajaram Portfolio
+## Preview
 
-Welcome to the GitHub repository for my professional portfolio website. This website showcases my academic background, work experience, projects, and skills as a Machine Learning Engineer, Data Engineer, AWS Cloud Practitioner, and Geospatial Data Scientist.
+[Desktop 3D](docs/screenshots/3d-desktop.jpg) · [Mobile 3D](docs/screenshots/3d-mobile.jpg) · [Desktop Quick View](docs/screenshots/quick-desktop.jpg) · [Mobile Quick View](docs/screenshots/quick-mobile.jpg)
 
-## Features
+![Desktop 3D workspace with project billboards and a rolling Earth](docs/screenshots/3d-desktop.jpg)
 
-- **Home:** Introduction and quick links to other sections.
-- **About:** Detailed information about my journey and professional background.
-- **Academics:** Highlights of my academic career at University at Buffalo and Anna University.
-- **Experience:** Overview of my professional experience and roles.
-- **Projects:** Showcase of my key projects with links to GitHub repositories.
-- **Skills:** Display of my technical skills in various technologies.
-- **Tools I Use:** Information about the tools and technologies I work with.
-- **Contact:** My contact information and social media links.
+Roll the globe with WASD, arrow keys or the on-screen directional controls. Select a billboard or a station link to inspect a project. Reset restores the globe and camera. Quick View includes the complete project gallery, credentials, work history, contact links and the résumé. Reduced-motion visitors and browsers without WebGL start with Quick View.
 
-## Technologies Used
+## Architecture
 
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
-- jQuery
-- WOW.js
-- Isotope
-- Lightbox
-- Typed.js
+```mermaid
+flowchart LR
+  Data["Profile and project data"] --> Static["Vite-rendered HTML"]
+  Data --> WebGL["Lazy Three.js workspace"]
+  Static --> Quick["Quick View and deep links"]
+  WebGL --> Dialogs["Project panels"]
+  Input["Keyboard and touch"] --> Physics["Fixed-step rolling simulation"]
+  Physics --> WebGL
+```
 
+- `src/profile.js` contains profile, work, education, credentials and featured project detail. `src/catalog.js` contains the migrated project catalogue and skill groups.
+- `src/markup.js` generates static content and reusable panel markup. `src/main.js` handles navigation, search, dialog focus and the pressure demo.
+- `src/world.js` handles geometry, lighting, picking, camera, rendering lifecycle and fallback. `src/physics.js` integrates drag, bounded movement and velocity response on a flat surface.
+- `public/assets/` contains the versioned public résumé and site assets. `docs/` contains planning, review and maintenance material. `tests/` covers the production artifact.
 
-Open `index.html` in your browser to view the website.
+## Develop locally
 
-## Contributing
+Use Node.js 24 LTS and npm.
 
-Contributions are welcome! For major changes, please open an issue first to discuss what you would like to change.
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+npm run preview
+```
 
-## License
+The development server serves the root by default. The built preview uses `/Lokesh-kanna-rajaram/`. Append `?view=quick` to inspect the lightweight mode. To test with a locally installed Chromium, set `PORTFOLIO_CHROMIUM` to its executable path.
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+## Customize and deploy
 
+See the [maintenance guide](docs/maintenance.md) for editing content, replacing the résumé, setting up Pages after approval and reverting a release. Build, lint and browser tests run on pull requests. The deployment job requires the repository variable `PAGES_DEPLOY_ENABLED=true` and targets the `github-pages` environment.
+
+If WebGL fails or the context is lost, Quick View takes over. A missing globe texture uses a solid-color material. Use the repository subdirectory when inspecting the production preview and verify capitalization for new asset names.
+
+## Verification and attribution
+
+[Quality report](docs/quality-report.md) · [Reference and baseline audit](docs/repository-audit.md) · [GitHub repository audit](docs/github-repository-audit.md) · [Asset inventory](docs/asset-license-inventory.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
