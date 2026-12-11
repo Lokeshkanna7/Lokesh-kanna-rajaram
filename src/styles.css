@@ -117,3 +117,6 @@
 .snow-paused .snowfall i{animation-play-state:paused}
 @media(max-width:630px){.snowfall i:nth-child(n+19){display:none}.hero-media .hero-cartoon{object-position:83% center;mask-image:linear-gradient(90deg,transparent,#000 40%)}.winter-scenes::after{background:linear-gradient(90deg,#0a0908e8,#0a09085e),linear-gradient(0deg,#0a0908 0%,transparent 38% 70%,#0a0908a0 100%)}.snow-control{bottom:8px;right:10px}}
 @media(prefers-reduced-motion:reduce){.snowfall,.snow-control{display:none}}
+
+.job-header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,20px)}
+.job-logo{width:clamp(56px,7vw,72px);height:auto;aspect-ratio:1;object-fit:contain;padding:4px;background:white;border-radius:8px}

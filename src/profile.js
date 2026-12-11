@@ -17,17 +17,17 @@ export const profile = {
 };
 
 export const experience = [
-  { title: 'Data Analyst', affiliation: 'Supporting City of Houston infrastructure and wastewater operations', dates: 'Mar 2026 – Present', stack: ['Python','SQL','REST APIs','Power BI','ArcGIS Pro'], points: [
+  { title: 'Data Analyst', logo: 'assets/experience/city-of-houston.jpg', affiliation: 'Supporting City of Houston infrastructure and wastewater operations', dates: 'Mar 2026 – Present', stack: ['Python','SQL','REST APIs','Power BI','ArcGIS Pro'], points: [
     'Built Python ETL across 500+ MACP inspection databases with relational key mapping, referential integrity checks and structured logging, reducing manual consolidation time by 90%.',
     'Integrated and validated 2M+ operational, financial and geospatial records. Used ArcGIS Pro and geodatabase reconciliation to identify 200+ asset discrepancies.',
     'Automated biweekly anomaly detection across 100,000+ inspection records, reducing manual assessment time by 85%.',
     'Developed Power BI dashboards and reconciliation workflows supporting oversight of $10M in expenditures and 500+ miles of infrastructure.',
   ] },
-  { title: 'Research Scientist Volunteer', affiliation: 'University at Buffalo · SMILE Lab', dates: 'Dec 2025 – Sep 2026', stack: ['PyTorch','CNN','HDF5','Signal processing'], points: [
+  { title: 'Research Scientist Volunteer', logo: 'assets/experience/university-at-buffalo.png', affiliation: 'University at Buffalo · SMILE Lab', dates: 'Dec 2025 – Sep 2026', stack: ['PyTorch','CNN','HDF5','Signal processing'], points: [
     'Built a GPU-accelerated workflow to ingest, preprocess and partition 540+ RF/IQ ultrasound datasets for sparse-array reconstruction.',
     'Trained a 21.4M-parameter gap-filling CNN. The résumé reports validation DSSIM of 0.0044 versus 0.0261 over 30 epochs and mean SSIM of 0.967 versus 0.516 for the sparse-array baseline.',
   ] },
-  { title: 'Computer Vision Data Scientist Capstone', affiliation: 'Nissha Medical Technologies · Buffalo, NY', dates: 'Aug – Dec 2025', stack: ['PyTorch','OpenCV','Docker'], points: [
+  { title: 'Computer Vision Data Scientist Capstone', logo: 'assets/experience/nissha-medical-technologies.jpeg', affiliation: 'Nissha Medical Technologies · Buffalo, NY', dates: 'Aug – Dec 2025', stack: ['PyTorch','OpenCV','Docker'], points: [
     'Developed CNN visual inspection with PyTorch and OpenCV and analyzed production metadata to target data augmentation. The résumé reports a change in defect rates from 4% to 3%.',
     'Packaged the model with Docker for a pilot. The résumé reports a 20% reduction in downtime during pilot testing.',
   ] },
