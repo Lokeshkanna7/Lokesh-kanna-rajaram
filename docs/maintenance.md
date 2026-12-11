@@ -20,3 +20,7 @@ The original production site uses the main branch and its root directory. Keep t
 ## Rollback
 
 Unset the deployment gate while preparing recovery. Revert the unwanted merge via a PR and deploy a verified build. To recover the original legacy site, restore the original public files from commit 096c763 in a reviewed PR, then select **Deploy from a branch**, **main**, and **/(root)** in Pages. Verify the published site after the rollback completes.
+
+### Release through the current branch-based Pages source
+
+When Pages is configured to publish from `main` at `/(root)`, include the production build in the release PR. Run `npm ci` and `npm run build`, then copy the contents of `dist/` into the repository root. Keep `.nojekyll` and stage the generated case pages with `git add -f work/`. Review the build files, leave the original source in `src/` and `public/`, and verify the homepage and a case URL after GitHub Pages finishes publishing. Reverting that release merge restores the previous Pages content.
