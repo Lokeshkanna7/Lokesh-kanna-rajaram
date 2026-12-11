@@ -15,7 +15,14 @@
   <link rel="canonical" href="https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <title>Lokesh Kanna Rajaram | AI Engineer &amp; Data Scientist</title>
-  <script>if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('view') !== 'quick') document.documentElement.dataset.mode = 'world';</script>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && new URLSearchParams(location.search).get('view') !== 'quick') {
+      document.documentElement.dataset.mode = 'world';
+      setTimeout(() => {
+        if (!document.documentElement.classList.contains('js')) document.documentElement.dataset.mode = 'quick';
+      }, 4000);
+    }
+  </script>
   <script type="module" src="/src/main.js"></script>
 </head>
 <body>

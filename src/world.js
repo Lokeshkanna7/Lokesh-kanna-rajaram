@@ -199,9 +199,12 @@ export function startWorld({onSelect,onFailure,onReady}) {
   const world = new T.Scene();
   const camera = new T.PerspectiveCamera(42,1,.1,330);
   const renderer = new T.WebGLRenderer({antialias:!low,alpha:false,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,low ? 1.2 : 1.65));
+  let pixelRatio=Math.min(devicePixelRatio,low ? 1.2 : 1.65);
+  renderer.setPixelRatio(pixelRatio);
   renderer.shadowMap.enabled=!low;
   renderer.shadowMap.type=T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate=false;
+  renderer.shadowMap.needsUpdate=true;
   renderer.domElement.setAttribute('aria-hidden','true');
   mount.append(renderer.domElement);
 
@@ -223,7 +226,6 @@ export function startWorld({onSelect,onFailure,onReady}) {
   let disposed=false;
   const material=new T.MeshStandardMaterial({color:0x528acc,roughness:.54,metalness:.07});
   const ball=new T.Mesh(new T.SphereGeometry(radius,low?30:48,low?21:32),material);
-  ball.castShadow=true;
   world.add(ball);
   const map=new T.TextureLoader().load(`${import.meta.env.BASE_URL}assets/globe.webp`,loaded=>{
     if (disposed) return;
@@ -259,6 +261,7 @@ export function startWorld({onSelect,onFailure,onReady}) {
   const canvas=renderer.domElement;
   const pad=[...document.querySelectorAll('[data-move]')];
   let animation=0, last=0, accumulator=0, running=false, ready=false, hover;
+  let frameCount=0, frameDuration=0;
   const aim = new T.Vector3();
   const target = new T.Vector3();
   const axis = new T.Vector3();
@@ -290,7 +293,20 @@ export function startWorld({onSelect,onFailure,onReady}) {
   function frame(now) {
     animation=0;
     if (!running || document.hidden || disposed) return;
-    const delta=Math.min(.05,last?(now-last)/1000:0);
+    const elapsed=last?now-last:0;
+    const delta=Math.min(.05,elapsed/1000);
+    if (elapsed && pixelRatio>.7) {
+      frameCount++;
+      frameDuration+=elapsed;
+      if (frameCount===9) {
+        if (frameDuration/frameCount>33) {
+          pixelRatio=Math.max(.7,pixelRatio*.78);
+          renderer.setPixelRatio(pixelRatio);
+        }
+        frameCount=0;
+        frameDuration=0;
+      }
+    }
     last=now;
     accumulator+=delta;
     const oldX=player.x,oldZ=player.z;
@@ -337,6 +353,8 @@ export function startWorld({onSelect,onFailure,onReady}) {
     animation=0;
     last=0;
     accumulator=0;
+    frameCount=0;
+    frameDuration=0;
   }
   function resume() {
     running=true;
