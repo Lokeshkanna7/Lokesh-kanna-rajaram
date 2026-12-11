@@ -57,7 +57,7 @@ export function buildPage({route='home',project,base='/'}) {
       return `<i style="--x:${x}%;--size:${size}px;--time:${duration}s;--phase:-${phase}s;--drift:${drift}px"></i>`;
     }).join('');
     return `<div class="winter-scenes" aria-hidden="true" data-scene="hero">${scenes}</div>
-      <div class="snowfall" aria-hidden="true">${flakes}</div>
+      <div class="snowfall" aria-hidden="true" hidden>${flakes}</div>
       <button class="snow-control" type="button" hidden>Pause snow</button>`;
   }
 

@@ -88,6 +88,8 @@ test('server-rendered project and contact content is readable without scripting'
   await expect(page.getByRole('heading',{level:1})).toContainText('ClauseBreaker');
   await expect(page.getByRole('heading',{name:'System architecture'})).toBeVisible();
   await expect(page.getByRole('link',{name:'Email me'})).toBeVisible();
+  await page.goto('./');
+  await expect(page.locator('.snowfall')).toBeHidden();
   await page.close();
 });
 

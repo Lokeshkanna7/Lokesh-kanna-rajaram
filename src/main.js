@@ -31,6 +31,7 @@ const storyStops=winterScenes ? [
 const snowControl=document.querySelector('.snow-control');
 
 if (snowControl) {
+  document.querySelector('.snowfall').hidden=false;
   snowControl.hidden=false;
   snowControl.addEventListener('click',()=>{
     const paused=document.body.classList.toggle('snow-paused');
