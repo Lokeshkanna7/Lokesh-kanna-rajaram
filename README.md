@@ -1,40 +1,39 @@
+# Lokesh Kanna Rajaram · Cinematic Portfolio
 
+A scroll-driven portfolio for applied AI, machine learning, data engineering, and analytics. The homepage pairs an original copper-and-graphite sequence with editorial type, professional background, and selected work. A filterable archive leads to individually rendered project and research pages. [Production site](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
 
-# Lokesh Kanna Rajaram Portfolio
+[Desktop](docs/screenshots/home-desktop.jpg) · [Mobile](docs/screenshots/home-mobile.jpg) · [Selected work](docs/screenshots/selected-work.jpg) · [Case study](docs/screenshots/case-study.jpg)
 
-Welcome to the GitHub repository for my professional portfolio website. This website showcases my academic background, work experience, projects, and skills as a Machine Learning Engineer, Data Engineer, AWS Cloud Practitioner, and Geospatial Data Scientist.
+![Desktop homepage with a dark computing landscape and oversized introduction](docs/screenshots/home-desktop.jpg)
 
-## Features
+## Architecture
 
-- **Home:** Introduction and quick links to other sections.
-- **About:** Detailed information about my journey and professional background.
-- **Academics:** Highlights of my academic career at University at Buffalo and Anna University.
-- **Experience:** Overview of my professional experience and roles.
-- **Projects:** Showcase of my key projects with links to GitHub repositories.
-- **Skills:** Display of my technical skills in various technologies.
-- **Tools I Use:** Information about the tools and technologies I work with.
-- **Contact:** My contact information and social media links.
+Vite builds stable HTML for the homepage, archive and project pages. Native links and scrolling preserve browser navigation. A small JavaScript module adds the mobile menu, filters, video scrubbing, tilt and scroll reveals. The original still provides a responsive poster for mobile, reduced motion, blocked media and data-saving mode. No runtime backend or account is needed.
 
-## Technologies Used
+- `src/profile.js`, `src/catalog.js` and `src/editorial.js` hold professional content and project evidence.
+- `src/render.js` renders accessible HTML. `scripts/pages.mjs` generates project pages and sitemap routes.
+- `src/main.js` handles browser interactions. `src/styles.css` defines responsive layout and motion.
+- `public/assets/` holds locally delivered artwork, portraits, project covers and résumé.
+- `tests/` validates the built site under the real GitHub Pages path.
 
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
-- jQuery
-- WOW.js
-- Isotope
-- Lightbox
-- Typed.js
+## Local setup
 
+Use Node.js 24 and npm.
 
-Open `index.html` in your browser to view the website.
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+npm run preview
+```
 
-## Contributing
+Development serves `/`. The production preview and GitHub Pages artifact use `/Lokesh-kanna-rajaram/`. Set `PORTFOLIO_CHROMIUM` to an existing Chromium binary for local tests if desired.
 
-Contributions are welcome! For major changes, please open an issue first to discuss what you would like to change.
+## Maintenance and attribution
 
-## License
+See the [maintenance guide](docs/maintenance.md) for content, fonts, cinematic media, publication and rollback. Use the Pages approval gate before switching the legacy production source to GitHub Actions.
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
-
+The editorial composition, scroll-mapped visual and card interactions adapt patterns from Sarang’s MIT-licensed cinematic portfolio template. The notice is redistributed in [public/licenses/Sarang-MIT.txt](public/licenses/Sarang-MIT.txt). The portfolio uses original media and the owner’s existing professional assets. [Reference source](https://github.com/5araang/Nextjs-cinematic-portfolio) · [Asset licensing](docs/asset-license-inventory.md) · [Quality report](docs/quality-report.md)

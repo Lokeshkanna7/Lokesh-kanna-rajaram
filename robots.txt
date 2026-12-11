@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/sitemap.xml
