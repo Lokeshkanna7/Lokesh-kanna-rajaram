@@ -23,7 +23,7 @@ export const experience = [
     'Automated biweekly anomaly detection across 100,000+ inspection records, reducing manual assessment time by 85%.',
     'Developed Power BI dashboards and reconciliation workflows supporting oversight of $10M in expenditures and 500+ miles of infrastructure.',
   ] },
-  { title: 'Research Scientist Volunteer', logo: 'assets/experience/university-at-buffalo.png', affiliation: 'University at Buffalo · SMILE Lab', dates: 'Dec 2025 – Sep 2026', stack: ['PyTorch','CNN','HDF5','Signal processing'], points: [
+  { title: 'Research Scientist', logo: 'assets/experience/university-at-buffalo.png', affiliation: 'University at Buffalo · SMILE Lab', dates: 'Dec 2025 – Sep 2026', stack: ['PyTorch','CNN','HDF5','Signal processing'], points: [
     'Built a GPU-accelerated workflow to ingest, preprocess and partition 540+ RF/IQ ultrasound datasets for sparse-array reconstruction.',
     'Trained a 21.4M-parameter gap-filling CNN. The résumé reports validation DSSIM of 0.0044 versus 0.0261 over 30 epochs and mean SSIM of 0.967 versus 0.516 for the sparse-array baseline.',
   ] },
@@ -34,8 +34,8 @@ export const experience = [
 ];
 
 export const education = [
-  { title: 'MS in Data Science', affiliation: 'University at Buffalo, SUNY', dates: 'Aug 2024 – Dec 2025', detail: 'Machine learning, statistics, data mining, computer vision, numerical computing and databases.' },
-  { title: 'BE in Geoinformatics', affiliation: 'Anna University', dates: 'Aug 2019 – May 2023', detail: 'Spatial analytics, geodatabases, satellite image processing and decision support.' },
+  { title: 'Master’s in Data Science', affiliation: 'University at Buffalo, SUNY', dates: 'Aug 2024 – Dec 2025', detail: 'Machine learning, statistics, data mining, computer vision, numerical computing and databases.' },
+  { title: 'Bachelor’s in Geoinformatics', affiliation: 'Anna University', dates: 'Aug 2019 – May 2023', detail: 'Spatial analytics, geodatabases, satellite image processing and decision support.' },
 ];
 
 export const credentials = [

@@ -146,3 +146,20 @@ test('Fitness Agent is featured first with a working cover and case study',async
   await page.goto('work/');
   await expect(page.locator('.project-row').first().getByRole('heading')).toHaveText('AI Fitness Agent');
 });
+
+
+test('updated homepage highlights experience and featured FDE work',async ({page})=>{
+  await page.goto('./');
+  await expect(page.locator('#about h2')).toContainText('AI & Data,');
+  await expect(page.locator('#about .lead')).toContainText('AI and Data professional');
+  await expect(page.locator('#about p strong')).toHaveText(['infrastructure analytics','biomedical deep learning','manufacturing computer vision','generative AI']);
+  await expect(page.locator('#experience h2')).toContainText('Research.');
+  await expect(page.locator('#research h3')).toHaveText('Research Scientist');
+  await expect(page.locator('#education h3').nth(0)).toHaveText('Master’s in Data Science');
+  await expect(page.locator('#education h3').nth(1)).toHaveText('Bachelor’s in Geoinformatics');
+  await expect(page.locator('#projects .project-row h3')).toHaveText(['AI Fitness Agent','ClauseBreaker','SparkShelf','Ultrasound Reconstruction','Vehicle Counter']);
+  await expect(page.locator('#projects .project-row').first()).toHaveAttribute('data-category','Forward Deployed Engineering (FDE)');
+  await page.goto('work/');
+  await page.getByRole('button',{name:'Forward Deployed Engineering (FDE)',exact:true}).click();
+  await expect(page.locator('.project-row:visible h3')).toHaveText('AI Fitness Agent');
+});

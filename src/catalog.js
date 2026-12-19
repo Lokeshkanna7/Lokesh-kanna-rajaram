@@ -2,7 +2,7 @@ export const catalog = {
   "projects": [
     {
       "title": "AI Fitness Agent",
-      "cat": "Data Engineering",
+      "cat": "FDE",
       "tag": "In development",
       "desc": "Personal fitness and nutrition platform combining meal logging, workout tracking and deterministic progress analytics.",
       "tech": [

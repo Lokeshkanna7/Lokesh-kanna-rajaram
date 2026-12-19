@@ -1,6 +1,7 @@
 import { projects } from './profile.js';
 
 const categories = {
+  FDE: 'Forward Deployed Engineering (FDE)',
   GenAI: 'Generative AI',
   'ML / CV': 'Machine Learning',
   Analytics: 'Data Science',
@@ -67,6 +68,6 @@ export const allProjects = [...projects.map(project => {
   };
 }),research];
 
-export const selected = ['fitness-agent','clausebreaker','sparkshelf','ultrasound-reconstruction','superr-selector','cinematchdb','vehicle-counter','stockscope'].map(id=>allProjects.find(project=>project.id===id));
+export const selected = ['fitness-agent','clausebreaker','sparkshelf','ultrasound-reconstruction','vehicle-counter','cinematchdb','superr-selector','stockscope'].map(id=>allProjects.find(project=>project.id===id));
 export const projectOrder = [...selected,...allProjects.filter(project=>!selected.includes(project))];
-export const filters = ['All','Generative AI','Machine Learning','Data Engineering','Data Science','Research','Geospatial Analytics'];
+export const filters = ['All','Forward Deployed Engineering (FDE)','Generative AI','Machine Learning','Data Engineering','Data Science','Research','Geospatial Analytics'];
