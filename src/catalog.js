@@ -117,7 +117,7 @@ export const catalog = {
       "id": "sparkshelf"
     },
     {
-      "title": "Real-Time Vehicle Counting",
+      "title": "FlowCount — Vehicle Detection & Counting",
       "cat": "ML / CV",
       "desc": "Computer vision application for detecting and counting traffic vehicles.",
       "tech": [

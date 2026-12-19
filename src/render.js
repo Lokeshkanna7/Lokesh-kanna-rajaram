@@ -96,7 +96,7 @@ export function buildPage({route='home',project,base='/'}) {
     const facts = [['Problem',p.problem],['Technical approach',p.solution],['Data sources',p.source],['Engineering challenge',p.challenge],['Evaluation',p.evaluation],['Results and evidence',p.result],['Limitations',p.limitation],['Future improvements',p.future]];
     const next = projectOrder[(projectOrder.indexOf(p)+1)%projectOrder.length];
     return `<article class="wrap section case">${link(work,'All projects','text-link back','left')}${label(`${p.category}${p.status?' / '+p.status:''}`)}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.desc)}</p><p class="tech">${p.tech.map(esc).join(' / ')}</p><div class="case-actions">${p.url?link(p.url,'View on GitHub','button primary'):''}${p.demo?link(p.demo,'Live demo','button secondary'):''}</div>
-    <div class="case-media">${thumb(p,false)}</div>
+    <div class="case-media">${thumb(p,false)}</div>${p.coverNote?`<p class="tech">${esc(p.coverNote)}</p>`:''}
     ${p.steps?`<section class="architecture"><h2>System architecture</h2><ol aria-label="Architecture flow">${p.steps.map((step,i)=>`<li><span>${esc(step)}</span>${i===p.steps.length-1?'':svg('right')}</li>`).join('')}</ol></section>`:''}
     <div class="case-body">${facts.filter(([,v])=>v).map(([heading,copy])=>`<section><h2>${heading}</h2><p>${esc(copy)}</p></section>`).join('')}</div>
     ${p.id==='superr-selector'?pressure():''}

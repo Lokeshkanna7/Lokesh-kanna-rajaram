@@ -5,3 +5,5 @@ The upstream source at 4c2c3bf includes an MIT license, Copyright (c) 2025 Saran
 The Experience logos are the City of Houston seal, University at Buffalo monogram and Nissha Medical Technologies wordmark from the existing portfolio's `img/` directory, displayed beside their corresponding organization names.
 
 The AI Fitness Agent cover is original AI-generated illustrative artwork created for this project listing; it is not a screenshot of the application.
+
+The Ultrasound Reconstruction and FlowCount covers are original AI-generated conceptual artwork prepared for the portfolio. They do not depict experimental medical images or actual model inference footage.

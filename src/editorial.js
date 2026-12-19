@@ -45,7 +45,8 @@ export const approach = [
 
 const research = {
   id:'ultrasound-reconstruction', sign:'Ultrasound Reconstruction', title:'Sparse-array ultrasound reconstruction', category:'Research',
-  status:'Volunteer research', tech:['PyTorch','HDF5','NumPy','DAS beamforming'], art:'vision',
+  status:'Volunteer research', tech:['PyTorch','HDF5','NumPy','DAS beamforming'], image:'ultrasound-reconstruction',
+  coverNote:'Illustrative artwork, not experimental ultrasound output.',
   desc:'Gap-filling CNN for recovering missing RF/IQ channels before ultrasound beamforming.',
   problem:'Sparse arrays can reduce sampling requirements while leaving missing channels that degrade reconstruction.',
   solution:'Preprocess and partition RF/IQ data, predict missing channels with a CNN and reconstruct images with delay-and-sum beamforming.',

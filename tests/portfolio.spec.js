@@ -157,9 +157,27 @@ test('updated homepage highlights experience and featured FDE work',async ({page
   await expect(page.locator('#research h3')).toHaveText('Research Scientist');
   await expect(page.locator('#education h3').nth(0)).toHaveText('Master’s in Data Science');
   await expect(page.locator('#education h3').nth(1)).toHaveText('Bachelor’s in Geoinformatics');
-  await expect(page.locator('#projects .project-row h3')).toHaveText(['AI Fitness Agent','ClauseBreaker','SparkShelf','Ultrasound Reconstruction','Vehicle Counter']);
+  await expect(page.locator('#projects .project-row h3')).toHaveText(['AI Fitness Agent','ClauseBreaker','SparkShelf','Ultrasound Reconstruction','FlowCount']);
   await expect(page.locator('#projects .project-row').first()).toHaveAttribute('data-category','Forward Deployed Engineering (FDE)');
   await page.goto('work/');
   await page.getByRole('button',{name:'Forward Deployed Engineering (FDE)',exact:true}).click();
   await expect(page.locator('.project-row:visible h3')).toHaveText('AI Fitness Agent');
+});
+
+
+test('ultrasound research and FlowCount have distinct project covers',async ({page,request})=>{
+  await page.goto('./');
+  for(const [name,asset] of [['Ultrasound Reconstruction','ultrasound-reconstruction.webp'],['FlowCount','flowcount.webp']]) {
+    const row=page.locator('#projects .project-row').filter({has:page.getByRole('heading',{name,exact:true})});
+    const url=await row.locator('img').getAttribute('src');
+    expect(url).toContain(asset);
+    const response=await request.get(url);
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('image/');
+  }
+  await page.goto('work/vehicle-counter/');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('FlowCount — Vehicle Detection & Counting');
+  await expect(page.locator('.case-media img')).toHaveAttribute('src',/flowcount\.webp$/);
+  await page.goto('work/ultrasound-reconstruction/');
+  await expect(page.locator('.case-media img')).toHaveAttribute('src',/ultrasound-reconstruction\.webp$/);
 });

@@ -98,7 +98,8 @@ const details = {
     limitation: 'The README describes a prototype UI. The public tree provides SQL and data files.',
   },
   'vehicle-counter': {
-    sign: 'Vehicle Counter', accent: '#e6bf7f', art: 'vision', status: 'Demo application',
+    sign: 'FlowCount', accent: '#e6bf7f', image: 'flowcount', status: 'Demo application',
+    coverNote: 'Illustrative artwork, not actual detection footage.',
     problem: 'Summarize vehicle classes from uploaded traffic video.',
     solution: 'Use Flask to accept videos and OpenCV to read frames. YOLOv5 provides detections for annotated output.',
     steps: ['Video upload','OpenCV frame decoding','YOLOv5 detections','Vehicle categories and annotated output'],
