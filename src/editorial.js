@@ -8,6 +8,7 @@ const categories = {
 };
 
 const evidence = {
+  'fitness-agent': ['User-entered profile, meals, workouts and activity records, plus optional USDA FoodData Central search.', 'Test database services, meal snapshot preservation, nutrient completeness, calculation logic and backup recovery with controlled fixtures.', 'Continue validating the interface and extend cross-device access, reporting and rule-based coaching.'],
   clausebreaker: ['User-provided lease PDF or DOCX and curated statutory summaries for New York and California.', 'Assess retrieval and citation quality separately with a known clause, a missing-clause query and each supported jurisdiction.', 'Expand the statutory corpus and add a reproducible citation evaluation set.'],
   sparkshelf: ['Public Amazon Books Reviews dataset from Kaggle.', 'The repository names accuracy, RMSE, MAE and R². Reproduce its runs with a documented split and clearly defined labels.', 'Pin the Compose services and notebook environment, and add a small reproducible data fixture.'],
   'superr-selector': ['Six organizer-supplied IPL and T20I CSV files.', 'Use only matches before each delivery when computing expectations. Stress-test pressure thresholds, weights and sample requirements.', 'Validate the candidate scores on held-out seasons and compare players with their own normal-pressure baselines.'],
@@ -66,6 +67,6 @@ export const allProjects = [...projects.map(project => {
   };
 }),research];
 
-export const selected = ['clausebreaker','sparkshelf','ultrasound-reconstruction','superr-selector','cinematchdb','vehicle-counter','stockscope'].map(id=>allProjects.find(project=>project.id===id));
+export const selected = ['fitness-agent','clausebreaker','sparkshelf','ultrasound-reconstruction','superr-selector','cinematchdb','vehicle-counter','stockscope'].map(id=>allProjects.find(project=>project.id===id));
 export const projectOrder = [...selected,...allProjects.filter(project=>!selected.includes(project))];
 export const filters = ['All','Generative AI','Machine Learning','Data Engineering','Data Science','Research','Geospatial Analytics'];

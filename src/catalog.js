@@ -1,6 +1,29 @@
 export const catalog = {
   "projects": [
     {
+      "title": "AI Fitness Agent",
+      "cat": "Data Engineering",
+      "tag": "In development",
+      "desc": "Personal fitness and nutrition platform combining meal logging, workout tracking and deterministic progress analytics.",
+      "tech": [
+        "Python",
+        "SQLite",
+        "Streamlit",
+        "USDA FoodData Central",
+        "SQLAlchemy"
+      ],
+      "steps": [
+        "Profile and targets",
+        "Food lookup and meal logging",
+        "Workout and activity tracking",
+        "SQLite persistence",
+        "Progress analytics"
+      ],
+      "detail": "A local-first, single-user prototype with structured fitness data and deterministic calculations, designed to avoid paid AI dependencies.",
+      "repo": "Fitness-Agent",
+      "id": "fitness-agent"
+    },
+    {
       "title": "AI-Powered Financial Intelligence & Equity Research",
       "cat": "GenAI",
       "tag": "In development",

@@ -107,7 +107,7 @@ test('sitemap lists working static pages under the GitHub Pages base',async ({re
   expect(response.ok()).toBeTruthy();
   const xml=await response.text();
   const listed=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match=>new URL(match[1]).pathname);
-  expect(listed).toHaveLength(17);
+  expect(listed).toHaveLength(18);
   const checks=await Promise.all(listed.map(path=>request.get(new URL(path,baseURL).href)));
   for(const check of checks){
     expect(check.ok()).toBeTruthy();
@@ -131,4 +131,18 @@ test('winter artwork changes with scroll and snowfall can be paused',async ({pag
   await expect(page.locator('.snowfall i').first()).toHaveCSS('animation-play-state','running');
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect(page.locator('.snowfall')).toBeHidden();
+});
+
+test('Fitness Agent is featured first with a working cover and case study',async ({page,request})=>{
+  await page.goto('./');
+  const first=page.locator('#projects .project-row').first();
+  await expect(first.getByRole('heading')).toHaveText('AI Fitness Agent');
+  const cover=await request.get(await first.locator('img').getAttribute('src'));
+  expect(cover.ok()).toBeTruthy();
+  expect(cover.headers()['content-type']).toContain('image/');
+  await expect(first.getByRole('link',{name:'GitHub'})).toHaveAttribute('href','https://github.com/Lokeshkanna7/Fitness-Agent');
+  await first.getByRole('link',{name:'View project'}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('AI Fitness Agent');
+  await page.goto('work/');
+  await expect(page.locator('.project-row').first().getByRole('heading')).toHaveText('AI Fitness Agent');
 });

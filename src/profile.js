@@ -45,6 +45,14 @@ export const credentials = [
 ];
 
 const details = {
+  'fitness-agent': {
+    sign: 'AI Fitness Agent', accent: '#d99a60', image: 'fitness-agent', status: 'In development',
+    problem: 'Nutrition, training and activity records are often fragmented across separate tools, making longitudinal tracking difficult.',
+    solution: 'Combine a Streamlit interface with SQLAlchemy and SQLite, integrate optional USDA food search and use deterministic calculations to summarize records.',
+    challenge: 'Preserve historical nutrient snapshots, represent missing nutrient data explicitly and confirm changes before saving records.',
+    result: 'The public repository documents an 18-table foundation, profile calculations, editable meal and workout records, activity and weight tracking, and a backup and restore test.',
+    limitation: 'The published repository documents a local prototype through Phase 4. No LLM, wearable synchronization or production cloud service is claimed.',
+  },
   stockscope: {
     sign: 'StockScope', accent: '#6ea4ff', art: 'market', status: 'In development',
     problem: 'Equity research involves combining fragmented filings, market data and analysis.',
@@ -108,4 +116,4 @@ export const projects = catalog.projects.map(project => ({
   url: `${profile.github}/${project.repo}`,
 }));
 export const skills = catalog.skills;
-export const featured = ['stockscope','clausebreaker','sparkshelf','superr-selector','cinematchdb','vehicle-counter'].map(id => projects.find(project => project.id === id));
+export const featured = ['fitness-agent','stockscope','clausebreaker','sparkshelf','superr-selector','cinematchdb','vehicle-counter'].map(id => projects.find(project => project.id === id));
