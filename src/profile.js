@@ -11,7 +11,7 @@ export const profile = {
   leetcode: 'https://leetcode.com/u/lokesh-kanna/',
   kaggle: 'https://www.kaggle.com/lokeshkannar',
   site: 'https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/',
-  resume: 'assets/resume/Lokesh-Kanna-Rajaram-AI-Data.pdf',
+  resume: 'resume.html',
   portrait: 'assets/portrait.webp',
   bio: 'I build systems that connect reliable data ingestion and validation with useful models and applications. My work spans infrastructure analytics, biomedical deep learning, manufacturing computer vision and generative AI.',
 };

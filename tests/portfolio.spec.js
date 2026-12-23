@@ -31,7 +31,15 @@ test('desktop media scrubs, the profile tilts, and public link targets are corre
   await expect(page.getByRole('link',{name:'Email me'})).toHaveAttribute('href','mailto:rajaramlokeshkanna@gmail.com');
   await expect(page.locator('.hero-actions').getByRole('link',{name:'LinkedIn'})).toHaveAttribute('href',/linkedin.com\/in\/lokeshkannarajaram/);
   await expect(page.locator('.hero-actions').getByRole('link',{name:'GitHub'})).toHaveAttribute('href','https://github.com/Lokeshkanna7');
-  const pdf=await request.get(await page.locator('.nav-resume').getAttribute('href'));
+  await page.locator('.nav-resume').click();
+  await expect(page).toHaveURL(/\/resume\.html$/);
+  const preview=page.getByRole('img');
+  await expect(preview).toBeVisible();
+  await expect.poll(()=>preview.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+  const link=page.getByRole('link',{name:'Open PDF'});
+  await expect(link).toHaveAttribute('href','resume.pdf');
+  await expect(page.getByRole('link',{name:'Download'})).toHaveAttribute('href','resume.pdf');
+  const pdf=await request.get(await link.evaluate(a=>a.href));
   expect((await pdf.body()).subarray(0,4).toString()).toBe('%PDF');
   expect(errors).toEqual([]);
 });
